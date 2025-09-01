@@ -2,7 +2,8 @@ const TelegramBot = require("node-telegram-bot-api");
 
 const TOKEN = "8366088074:AAG-rZRAQJzLkw6R6nTs8tnFTMNezPAhpL0";
 const ADMIN_CHAT_ID = "Shaghoof_bot";
-const GROUP_CHAT_ID = "-4873158541";
+const ORDERS_CHAT_ID = "-4873158541";
+const ASK_CHAT_ID = "-4810733126";
 
 const bot = new TelegramBot(TOKEN, { polling: true });
 
@@ -130,6 +131,8 @@ const userOrders = {};
 bot.onText(/\/start/, (msg) => {
   const chatId = msg.chat.id;
 
+  console.log("chaaaaaaaat", chatId);
+
   bot
     .sendMessage(chatId, versionsInfo.start, mainMenu)
     .catch((err) => console.error("Send Message Error:", err));
@@ -250,7 +253,7 @@ bot.on("callback_query", (query) => {
       : `ID: ${chatId}`;
 
     bot.sendMessage(
-      GROUP_CHAT_ID,
+      ORDERS_CHAT_ID,
       `📢 New Order Confirmed!\n\nنسخة: ${order.version}\nالاسم: ${order.name}\nالرقم: ${order.number}\nالموقع: ${order.location}\nالمستخدم: ${username}`
     );
 
@@ -261,7 +264,8 @@ bot.on("callback_query", (query) => {
     if (!order) return;
 
     bot.editMessageText(
-      `❌ تم إلغاء الطلب. إذا حاب تخبرنا ليش، أو تتواصل مع @YourUsername لنقدر نساعدك ونقدم عرض. المنتج موجود لمساعدتك، ساعدنا نعرف كيف نساعدك.`,
+      `
+❌ تم إلغاء الطلب. إذا حاب تشاركنا السبب أو تحتاج مساعدة تواصل مع @shaghoof1، و شغوف جاهز يدعمك لتبدأ برحلتك الخاصة ✨      `,
       {
         chat_id: chatId,
         message_id: query.message.message_id,
@@ -272,7 +276,7 @@ bot.on("callback_query", (query) => {
       ? `@${query.from.username}`
       : `ID: ${chatId}`;
 
-    bot.sendMessage(GROUP_CHAT_ID, `⚠️ User ${username} canceled the order.`);
+    bot.sendMessage(ASK_CHAT_ID, `⚠️ User ${username} canceled the order.`);
 
     delete userOrders[chatId];
     return;
@@ -305,7 +309,7 @@ bot.on("message", (msg) => {
     bot.sendMessage(chatId, "✅ تم إرسال سؤالك، رح اتواصل معك بأسرع وقت");
 
     bot.sendMessage(
-      GROUP_CHAT_ID,
+      ASK_CHAT_ID,
       `📩 User Telegram: ${username}\n\nQuestion:\n${msg.text}`
     );
     return;
@@ -422,7 +426,7 @@ bot.on("message", (msg) => {
   //     ? `@${msg.from.username}`
   //     : `ID: ${chatId}`;
   //   bot.sendMessage(
-  //     GROUP_CHAT_ID,
+  //     ORDERS_CHAT_ID,
   //     `📢 New Order Submitted!\n\nنسخة: ${version}\nالاسم: ${name}\nالرقم: ${number}\nالموقع: ${location}\nالمستخدم: ${username}`
   //   );
   // }
